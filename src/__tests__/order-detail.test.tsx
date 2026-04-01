@@ -32,7 +32,7 @@ describe('OrderDetail', () => {
       expect(screen.getByTestId('order-detail')).toBeInTheDocument()
     })
 
-    expect(screen.getByText('Alice Johnson')).toBeInTheDocument()
+    expect(screen.getByText(/Alice Johnson/)).toBeInTheDocument()
   })
 
   it('shows a status badge with the current status', async () => {
@@ -80,10 +80,10 @@ describe('OrderDetail', () => {
       expect(screen.getByTestId('order-detail')).toBeInTheDocument()
     })
 
-    expect(screen.getByText(/123 Main St/)).toBeInTheDocument()
-    expect(screen.getByText(/Portland/)).toBeInTheDocument()
-    expect(screen.getByText(/OR/)).toBeInTheDocument()
-    expect(screen.getByText(/97201/)).toBeInTheDocument()
+    const detail = screen.getByTestId('order-detail')
+    expect(within(detail).getByText(/123 Main St/)).toBeInTheDocument()
+    expect(within(detail).getByText(/Portland/)).toBeInTheDocument()
+    expect(within(detail).getByText(/OR\s+97201/)).toBeInTheDocument()
   })
 
   it('shows the tracking number when available', async () => {
