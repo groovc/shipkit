@@ -1,4 +1,4 @@
-# ShipKit — Senior Engineer Exercise
+# ShipKit — Exercise
 
 ## What is this?
 
